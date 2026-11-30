@@ -109,6 +109,7 @@ footer{color:var(--muted);font-size:12px;margin-top:26px;text-align:center}
 .steps b{font-weight:600}
 .steps .d{font-size:13px;color:var(--muted);margin-top:2px}
 .steps details.it{margin:0;flex:1}
+.steps div.it{flex:1;min-width:0}.steps div.it .d{margin-top:4px;line-height:1.5}.steps li>.pill{flex:none}
 .steps details.it summary{font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
 .steps details.it summary::-webkit-details-marker{display:none}
 .steps details.it summary::after{content:"+";color:var(--muted);font-weight:500}
@@ -170,9 +171,17 @@ footer{color:var(--muted);font-size:12px;margin-top:26px;text-align:center}
   <div class="card section">
     <h2>Кампании</h2><p class="hint">План пересчитан на выбранные дни: медиаплан кампании ÷ 51 день флайта × число дней в периоде.</p>
     <div class="tw"><table id="tbl">
-      <thead><tr><th>Кампания</th><th>Показы</th><th>План показов</th><th>% плана</th><th>Клики</th><th>План кликов</th><th>Фродовые клики</th><th>CTR</th><th>Цена клика</th><th>Расход</th><th>План расхода</th></tr></thead>
+      <thead><tr><th>Кампания</th><th>Показы</th><th>План показов</th><th>% плана</th><th>Клики</th><th>План кликов</th><th>% плана</th><th>Фродовые клики</th><th>CTR</th><th>Цена клика</th><th>Расход</th><th>План расхода</th><th>% плана</th></tr></thead>
       <tbody></tbody><tfoot></tfoot>
     </table></div>
+  </div>
+
+  <div class="card section" id="notes">
+    <h2>Комментарии к выполнению плана</h2><p class="hint">Кампании, которые пока отстают от плана: причины и что делаем.</p>
+    <ul class="steps">
+      <li><span class="pill bad">Казахстан</span><div class="it"><b>Поиск Казахстан: ниже плана по показам и кликам</b><div class="d">Кампания стартовала 17 ноября, но из-за технической проблемы с платёжным профилем аккаунта Google Ads показы начались только 23 ноября. С тех пор подключены поисковые партнёры Google, расширены объявления (15 заголовков), добавлены короткие запросы на русском, лимит цены клика поднят с 0,35 до 0,55 €, дневной бюджет — до 26 €. Основное ограничение — объём спроса: по запросам на казахском и английском ищут мало, а основная часть поисков о принтерах в Казахстане идёт на русском. Следующий шаг — объявления на русском языке: тексты подготовлены, запуск после согласования.</div></div></li>
+      <li><span class="pill warn">Болгария</span><div class="it"><b>Поиск Болгария: ниже плана по показам и кликам</b><div class="d">Медиаплан рассчитан на 88 000 показов и 8 800 кликов при цене клика 0,25 €, но реальный поисковый спрос на принтеры и МФУ в Болгарии меньше этого объёма. Что сделано: добавлено более 35 широких запросов (принтеры для дома и офиса, копировальная техника, сканирование документов, бренд Canon, запросы на английском), сняты ограничения по запросам с названиями магазинов, лимит цены клика поднят до 0,55 €. Результат: показы выросли с 300–500 до 1 000–1 200 в будний день, клики — до 140–180 в день. По Болгарии в целом план по показам перевыполняется за счёт КМС. В работе — дальнейшее расширение запросов; варианты добора плана (в том числе перераспределение бюджета внутри Болгарии) — по согласованию.</div></div></li>
+    </ul>
   </div>
 
   <div class="card section" id="work">
@@ -207,11 +216,12 @@ footer{color:var(--muted);font-size:12px;margin-top:26px;text-align:center}
     <div class="wpane" data-w="doing" hidden><h3 class="wh">В работе</h3><ul class="steps">
         <li><span class="pill info">ежедневно</span><details class="it"><summary>Контроль открутки и площадок КМС</summary><div class="d">Проверяем показы и цену 1000 показов, исключаем нерелевантные сайты.</div></details></li>
         <li><span class="pill info">ежедневно</span><details class="it"><summary>Разбор поисковых запросов</summary><div class="d">Отчёт «Поисковые фразы» по новым ключам, дополнение минус-слов.</div></details></li>
-        <li><span class="pill info">с 23 ноя</span><details class="it"><summary>Казахстан: набор показов</summary><div class="d">Кампания проходит обучение после запуска; следим за поисковыми запросами и ценой клика.</div></details></li>
+        <li><span class="pill info">с 23 ноя</span><details class="it"><summary>Казахстан: набор показов</summary><div class="d">Стратегия проходит обучение; следим за поисковыми запросами и ценой клика. Подготовлены объявления на русском языке — ждут согласования.</div></details></li>
+        <li><span class="pill info">с 23 ноя</span><details class="it"><summary>Поиск Болгарии: добор показов и кликов</summary><div class="d">Расширяем запросы и следим за ценой клика; ежедневно чистим нерелевантные поисковые фразы.</div></details></li>
       </ul></div>
     <div class="wpane" data-w="plan" hidden><h3 class="wh">Планы</h3><ul class="steps">
 
-        <li><span class="pill warn">27 ноя</span><details class="it"><summary>Оценка результата по поиску Болгарии и Казахстану</summary><div class="d">Проверяем, хватает ли новых запросов, чтобы выйти на план по показам и кликам.</div></details></li>
+        <li><span class="pill warn">после согласования</span><details class="it"><summary>Казахстан: объявления на русском языке</summary><div class="d">Запуск объявлений на русском, чтобы охватить основную часть поискового спроса в Казахстане.</div></details></li>
         <li><span class="pill warn">позже</span><details class="it"><summary>Охватная кампания в связке с текущими</summary><div class="d">Для выполнения плана по показам и охвату вместе с кликами — после согласования.</div></details></li>
       </ul></div>
   </div>
@@ -358,12 +368,12 @@ function render() {
     return `<div class="card"><div class="k-l"><span>${label}</span>${pill}</div><div class="k-v">${v}</div><div class="k-n">${note}</div>${bar}</div>`;
   };
   const kpiInv = (label, v, note, p) => `<div class="card"><div class="k-l"><span>${label}</span><span class="pill ok">антифрод</span></div><div class="k-v">${v}</div><div class="k-n">${note}</div><div class="prog"><i style="width:${Math.min(100, p * 100)}%;background:var(--ok)"></i></div></div>`;
-  const kpiNeutral = (label, v, note, p) => `<div class="card"><div class="k-l"><span>${label}</span><span class="pill info">остаток</span></div><div class="k-v">${v}</div><div class="k-n">${note}</div><div class="prog"><i style="width:${Math.min(100, p * 100)}%;background:var(--info)"></i></div></div>`;
+  const kpiNeutral = (label, v, note, p) => `<div class="card"><div class="k-l"><span>${label}</span><span class="pill info">бюджет</span></div><div class="k-v">${v}</div><div class="k-n">${note}</div><div class="prog"><i style="width:${Math.min(100, p * 100)}%;background:var(--info)"></i></div></div>`;
   el('kpis').innerHTML =
     '<div class="kpi-main">' +
     kpi('Показы', nf(t.imp), `план ${nf(t.pImp)} · ${pct(ip)}`, ip) +
     kpi('Клики', nf(t.clk), `план ${nf(t.pClk)} · ${pct(cp)}`, cp) +
-    kpiNeutral('Расход', eur(t.cost), `план ${eur(t.pCost, 0)} · остаток ${eur(Math.max(0, t.pCost - t.cost), 0)}`, t.pCost ? t.cost / t.pCost : 0) +
+    kpiNeutral('Расход', eur(t.cost), `план ${eur(t.pCost, 0)} · ${t.pCost ? pct(t.cost / t.pCost) : '—'} плана`, t.pCost ? t.cost / t.pCost : 0) +
     kpiInv('Фродовые клики', nf(t.inv), `отсеяно Google и не оплачено · ${(t.clk + t.inv) ? pct(t.inv / (t.clk + t.inv)) : '—'} всех кликов`, (t.clk + t.inv) ? t.inv / (t.clk + t.inv) : 0) +
     '</div><div class="kpi-sub">' +
     kpi('CTR', t.imp ? pct(t.clk / t.imp) : '—', 'клики ÷ показы') +
@@ -376,13 +386,13 @@ function render() {
   // table
   const tb = document.querySelector('#tbl tbody'), tf = document.querySelector('#tbl tfoot');
   tb.innerHTML = R.byC.map(x => {
-    const p = x.pImp ? x.imp / x.pImp : 0;
+    const p = x.pImp ? x.imp / x.pImp : 0, pc = x.pClk ? x.clk / x.pClk : 0, pb = x.pCost ? x.cost / x.pCost : 0;
     return `<tr><td><div class="cname">${x.c.id}</div><div class="cmeta">${x.c.country} · ${x.c.type}</div></td>
       <td>${nf(x.imp)}</td><td>${nf(x.pImp)}</td><td>${pct(p)}<span class="mini"><i style="width:${Math.min(100, p * 100)}%"></i></span></td>
-      <td>${nf(x.clk)}</td><td>${nf(x.pClk)}</td><td>${nf(x.inv)}</td><td>${x.imp ? pct(x.clk / x.imp) : '—'}</td><td>${x.clk ? eur(x.cost / x.clk) : '—'}</td>
-      <td>${eur(x.cost)}</td><td>${eur(x.pCost, 0)}</td></tr>`;
+      <td>${nf(x.clk)}</td><td>${nf(x.pClk)}</td><td>${pct(pc)}<span class="mini"><i style="width:${Math.min(100, pc * 100)}%"></i></span></td><td>${nf(x.inv)}</td><td>${x.imp ? pct(x.clk / x.imp) : '—'}</td><td>${x.clk ? eur(x.cost / x.clk) : '—'}</td>
+      <td>${eur(x.cost)}</td><td>${eur(x.pCost, 0)}</td><td>${pct(pb)}<span class="mini"><i style="width:${Math.min(100, pb * 100)}%;background:var(--info)"></i></span></td></tr>`;
   }).join('');
-  tf.innerHTML = `<tr><td>Итого</td><td>${nf(t.imp)}</td><td>${nf(t.pImp)}</td><td>${pct(ip)}</td><td>${nf(t.clk)}</td><td>${nf(t.pClk)}</td><td>${nf(t.inv)}</td><td>${t.imp ? pct(t.clk / t.imp) : '—'}</td><td>${t.clk ? eur(t.cost / t.clk) : '—'}</td><td>${eur(t.cost)}</td><td>${eur(t.pCost, 0)}</td></tr>`;
+  tf.innerHTML = `<tr><td>Итого</td><td>${nf(t.imp)}</td><td>${nf(t.pImp)}</td><td>${pct(ip)}</td><td>${nf(t.clk)}</td><td>${nf(t.pClk)}</td><td>${pct(cp)}</td><td>${nf(t.inv)}</td><td>${t.imp ? pct(t.clk / t.imp) : '—'}</td><td>${t.clk ? eur(t.cost / t.clk) : '—'}</td><td>${eur(t.cost)}</td><td>${eur(t.pCost, 0)}</td><td>${t.pCost ? pct(t.cost / t.pCost) : '—'}</td></tr>`;
 }
 
 function drawChart(R) {
@@ -473,13 +483,13 @@ el('dl-csv').onclick = () => {
     ['Canon SMB Built to Grow — Google Ads'],
     [`Период: ${fd(st.from)} — ${fd(st.to)}`, `Страна: ${st.country === 'all' ? 'все' : st.country}`, `Тип: ${st.type === 'all' ? 'все' : st.type}`],
     [],
-    ['Кампания', 'Страна', 'Тип', 'Показы', 'План показов', '% плана', 'Клики', 'План кликов', 'Фродовые клики', 'CTR %', 'Цена клика €', 'Расход €', 'План расхода €'],
-    ...R.byC.map(x => [x.c.id, x.c.country, x.c.type, x.imp, r0(x.pImp), r2(x.pImp ? x.imp / x.pImp * 100 : 0), x.clk, r0(x.pClk), x.inv, r2(x.imp ? x.clk / x.imp * 100 : 0), r2(x.clk ? x.cost / x.clk : 0), r2(x.cost), r2(x.pCost)]),
-    ['Итого', '', '', t.imp, r0(t.pImp), r2(t.pImp ? t.imp / t.pImp * 100 : 0), t.clk, r0(t.pClk), t.inv, r2(t.imp ? t.clk / t.imp * 100 : 0), r2(t.clk ? t.cost / t.clk : 0), r2(t.cost), r2(t.pCost)]
+    ['Кампания', 'Страна', 'Тип', 'Показы', 'План показов', '% плана показов', 'Клики', 'План кликов', '% плана кликов', 'Фродовые клики', 'CTR %', 'Цена клика €', 'Расход €', 'План расхода €', '% плана расхода'],
+    ...R.byC.map(x => [x.c.id, x.c.country, x.c.type, x.imp, r0(x.pImp), r2(x.pImp ? x.imp / x.pImp * 100 : 0), x.clk, r0(x.pClk), r2(x.pClk ? x.clk / x.pClk * 100 : 0), x.inv, r2(x.imp ? x.clk / x.imp * 100 : 0), r2(x.clk ? x.cost / x.clk : 0), r2(x.cost), r2(x.pCost), r2(x.pCost ? x.cost / x.pCost * 100 : 0)]),
+    ['Итого', '', '', t.imp, r0(t.pImp), r2(t.pImp ? t.imp / t.pImp * 100 : 0), t.clk, r0(t.pClk), r2(t.pClk ? t.clk / t.pClk * 100 : 0), t.inv, r2(t.imp ? t.clk / t.imp * 100 : 0), r2(t.clk ? t.cost / t.clk : 0), r2(t.cost), r2(t.pCost), r2(t.pCost ? t.cost / t.pCost * 100 : 0)]
   ];
   const days = [['Дата', 'Кампания', 'Страна', 'Тип', 'Показы', 'Клики', 'Фродовые клики', 'Расход €'], ...R.rows.map(r => [fd(r[0]), r[1], C[r[1]].country, C[r[1]].type, r[2], r[3], r[5] || 0, r2(r[4])])];
   const blob = makeXlsx([
-    { name: 'Итог', rows: sum, bold: [0, 3, sum.length - 1], widths: [24, 14, 10, 12, 14, 10, 10, 13, 14, 9, 13, 11, 15] },
+    { name: 'Итог', rows: sum, bold: [0, 3, sum.length - 1], widths: [24, 14, 10, 12, 14, 15, 10, 13, 15, 14, 9, 13, 11, 15, 16] },
     { name: 'По дням', rows: days, bold: [0], widths: [12, 22, 14, 10, 11, 9, 14, 11] }
   ]);
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
