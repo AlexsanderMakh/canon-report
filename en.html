@@ -109,6 +109,7 @@ footer{color:var(--muted);font-size:12px;margin-top:26px;text-align:center}
 .steps b{font-weight:600}
 .steps .d{font-size:13px;color:var(--muted);margin-top:2px}
 .steps details.it{margin:0;flex:1}
+.steps div.it{flex:1;min-width:0}.steps div.it .d{margin-top:4px;line-height:1.5}.steps li>.pill{flex:none}
 .steps details.it summary{font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
 .steps details.it summary::-webkit-details-marker{display:none}
 .steps details.it summary::after{content:"+";color:var(--muted);font-weight:500}
@@ -170,9 +171,17 @@ footer{color:var(--muted);font-size:12px;margin-top:26px;text-align:center}
   <div class="card section">
     <h2>Campaigns</h2><p class="hint">Targets are prorated to the selected days: campaign media plan ÷ 51 flight days × days in the period.</p>
     <div class="tw"><table id="tbl">
-      <thead><tr><th>Campaign</th><th>Impressions</th><th>Impr. target</th><th>% of target</th><th>Clicks</th><th>Click target</th><th>Invalid clicks</th><th>CTR</th><th>CPC</th><th>Spend</th><th>Spend target</th></tr></thead>
+      <thead><tr><th>Campaign</th><th>Impressions</th><th>Impr. target</th><th>% of target</th><th>Clicks</th><th>Click target</th><th>% of target</th><th>Invalid clicks</th><th>CTR</th><th>CPC</th><th>Spend</th><th>Spend target</th><th>% of target</th></tr></thead>
       <tbody></tbody><tfoot></tfoot>
     </table></div>
+  </div>
+
+  <div class="card section" id="notes">
+    <h2>Comments on plan delivery</h2><p class="hint">Campaigns currently behind target: reasons and actions.</p>
+    <ul class="steps">
+      <li><span class="pill bad">Kazakhstan</span><div class="it"><b>Kazakhstan Search: below target on impressions and clicks</b><div class="d">The campaign launched on 17 November, but due to a technical issue with the Google Ads account payment profile, delivery only started on 23 November. Since then we have enabled Google search partners, expanded the ads (15 headlines), added short Russian-language keywords, raised the max CPC limit from €0.35 to €0.55 and the daily budget to €26. The main constraint is search demand: there are few searches in Kazakh and English, while most printer searches in Kazakhstan are in Russian. Next step: Russian-language ads — copy is ready, launch pending approval.</div></div></li>
+      <li><span class="pill warn">Bulgaria</span><div class="it"><b>Bulgaria Search: below target on impressions and clicks</b><div class="d">The media plan assumes 88,000 impressions and 8,800 clicks at a €0.25 CPC, but actual search demand for printers and MFPs in Bulgaria is lower than this volume. Actions taken: added 35+ broad keywords (home and office printers, copiers, document scanning, Canon brand, English-language queries), removed restrictions on searches that include retailer names, raised the max CPC limit to €0.55. Result: impressions grew from 300–500 to 1,000–1,200 per weekday, clicks to 140–180 per day. For Bulgaria overall, the impression target is being exceeded thanks to Display. In progress: further keyword expansion; options to close the gap (including budget reallocation within Bulgaria) — subject to approval.</div></div></li>
+    </ul>
   </div>
 
   <div class="card section" id="work">
@@ -207,11 +216,12 @@ footer{color:var(--muted);font-size:12px;margin-top:26px;text-align:center}
     <div class="wpane" data-w="doing" hidden><h3 class="wh">In progress</h3><ul class="steps">
         <li><span class="pill info">daily</span><details class="it"><summary>Display delivery and placement monitoring</summary><div class="d">Checking impressions and CPM, excluding irrelevant sites.</div></details></li>
         <li><span class="pill info">daily</span><details class="it"><summary>Search term review</summary><div class="d">Search terms report for new keywords, extending negative keywords.</div></details></li>
-        <li><span class="pill info">since 23 Nov</span><details class="it"><summary>Kazakhstan: building delivery</summary><div class="d">The campaign is in the learning phase after launch; monitoring search terms and CPC.</div></details></li>
+        <li><span class="pill info">since 23 Nov</span><details class="it"><summary>Kazakhstan: building delivery</summary><div class="d">The bid strategy is in the learning phase; monitoring search terms and CPC. Russian-language ads are ready and pending approval.</div></details></li>
+        <li><span class="pill info">since 23 Nov</span><details class="it"><summary>Bulgaria Search: closing the impression and click gap</summary><div class="d">Expanding keywords and monitoring CPC; irrelevant search terms are cleaned daily.</div></details></li>
       </ul></div>
     <div class="wpane" data-w="plan" hidden><h3 class="wh">Next steps</h3><ul class="steps">
 
-        <li><span class="pill warn">27 Nov</span><details class="it"><summary>Bulgaria Search and Kazakhstan: results review</summary><div class="d">Checking whether the new keywords are enough to reach the impression and click targets.</div></details></li>
+        <li><span class="pill warn">after approval</span><details class="it"><summary>Kazakhstan: Russian-language ads</summary><div class="d">Launch Russian-language ads to cover the bulk of search demand in Kazakhstan.</div></details></li>
         <li><span class="pill warn">later</span><details class="it"><summary>Reach campaign alongside current ones</summary><div class="d">To meet impression and reach targets together with clicks — subject to approval.</div></details></li>
       </ul></div>
   </div>
@@ -361,12 +371,12 @@ function render() {
     return `<div class="card"><div class="k-l"><span>${label}</span>${pill}</div><div class="k-v">${v}</div><div class="k-n">${note}</div>${bar}</div>`;
   };
   const kpiInv = (label, v, note, p) => `<div class="card"><div class="k-l"><span>${label}</span><span class="pill ok">anti-fraud</span></div><div class="k-v">${v}</div><div class="k-n">${note}</div><div class="prog"><i style="width:${Math.min(100, p * 100)}%;background:var(--ok)"></i></div></div>`;
-  const kpiNeutral = (label, v, note, p) => `<div class="card"><div class="k-l"><span>${label}</span><span class="pill info">remaining</span></div><div class="k-v">${v}</div><div class="k-n">${note}</div><div class="prog"><i style="width:${Math.min(100, p * 100)}%;background:var(--info)"></i></div></div>`;
+  const kpiNeutral = (label, v, note, p) => `<div class="card"><div class="k-l"><span>${label}</span><span class="pill info">budget</span></div><div class="k-v">${v}</div><div class="k-n">${note}</div><div class="prog"><i style="width:${Math.min(100, p * 100)}%;background:var(--info)"></i></div></div>`;
   el('kpis').innerHTML =
     '<div class="kpi-main">' +
     kpi('Impressions', nf(t.imp), `target ${nf(t.pImp)} · ${pct(ip)}`, ip) +
     kpi('Clicks', nf(t.clk), `target ${nf(t.pClk)} · ${pct(cp)}`, cp) +
-    kpiNeutral('Spend', eur(t.cost), `target ${eur(t.pCost, 0)} · remaining ${eur(Math.max(0, t.pCost - t.cost), 0)}`, t.pCost ? t.cost / t.pCost : 0) +
+    kpiNeutral('Spend', eur(t.cost), `target ${eur(t.pCost, 0)} · ${t.pCost ? pct(t.cost / t.pCost) : '—'} of target`, t.pCost ? t.cost / t.pCost : 0) +
     kpiInv('Invalid clicks', nf(t.inv), `filtered by Google, not charged · ${(t.clk + t.inv) ? pct(t.inv / (t.clk + t.inv)) : '—'} of all clicks`, (t.clk + t.inv) ? t.inv / (t.clk + t.inv) : 0) +
     '</div><div class="kpi-sub">' +
     kpi('CTR', t.imp ? pct(t.clk / t.imp) : '—', 'clicks ÷ impressions') +
@@ -379,13 +389,13 @@ function render() {
   // table
   const tb = document.querySelector('#tbl tbody'), tf = document.querySelector('#tbl tfoot');
   tb.innerHTML = R.byC.map(x => {
-    const p = x.pImp ? x.imp / x.pImp : 0;
+    const p = x.pImp ? x.imp / x.pImp : 0, pc = x.pClk ? x.clk / x.pClk : 0, pb = x.pCost ? x.cost / x.pCost : 0;
     return `<tr><td><div class="cname">${x.c.id}</div><div class="cmeta">${x.c.country} · ${x.c.type}</div></td>
       <td>${nf(x.imp)}</td><td>${nf(x.pImp)}</td><td>${pct(p)}<span class="mini"><i style="width:${Math.min(100, p * 100)}%"></i></span></td>
-      <td>${nf(x.clk)}</td><td>${nf(x.pClk)}</td><td>${nf(x.inv)}</td><td>${x.imp ? pct(x.clk / x.imp) : '—'}</td><td>${x.clk ? eur(x.cost / x.clk) : '—'}</td>
-      <td>${eur(x.cost)}</td><td>${eur(x.pCost, 0)}</td></tr>`;
+      <td>${nf(x.clk)}</td><td>${nf(x.pClk)}</td><td>${pct(pc)}<span class="mini"><i style="width:${Math.min(100, pc * 100)}%"></i></span></td><td>${nf(x.inv)}</td><td>${x.imp ? pct(x.clk / x.imp) : '—'}</td><td>${x.clk ? eur(x.cost / x.clk) : '—'}</td>
+      <td>${eur(x.cost)}</td><td>${eur(x.pCost, 0)}</td><td>${pct(pb)}<span class="mini"><i style="width:${Math.min(100, pb * 100)}%;background:var(--info)"></i></span></td></tr>`;
   }).join('');
-  tf.innerHTML = `<tr><td>Total</td><td>${nf(t.imp)}</td><td>${nf(t.pImp)}</td><td>${pct(ip)}</td><td>${nf(t.clk)}</td><td>${nf(t.pClk)}</td><td>${nf(t.inv)}</td><td>${t.imp ? pct(t.clk / t.imp) : '—'}</td><td>${t.clk ? eur(t.cost / t.clk) : '—'}</td><td>${eur(t.cost)}</td><td>${eur(t.pCost, 0)}</td></tr>`;
+  tf.innerHTML = `<tr><td>Total</td><td>${nf(t.imp)}</td><td>${nf(t.pImp)}</td><td>${pct(ip)}</td><td>${nf(t.clk)}</td><td>${nf(t.pClk)}</td><td>${pct(cp)}</td><td>${nf(t.inv)}</td><td>${t.imp ? pct(t.clk / t.imp) : '—'}</td><td>${t.clk ? eur(t.cost / t.clk) : '—'}</td><td>${eur(t.cost)}</td><td>${eur(t.pCost, 0)}</td><td>${t.pCost ? pct(t.cost / t.pCost) : '—'}</td></tr>`;
 }
 
 function drawChart(R) {
@@ -476,13 +486,13 @@ el('dl-csv').onclick = () => {
     ['Canon SMB Built to Grow — Google Ads'],
     [`Period: ${fd(st.from)} — ${fd(st.to)}`, `Country: ${st.country === 'all' ? 'all' : st.country}`, `Type: ${st.type === 'all' ? 'all' : st.type}`],
     [],
-    ['Campaign', 'Country', 'Type', 'Impressions', 'Impr. target', '% of target', 'Clicks', 'Click target', 'Invalid clicks', 'CTR %', 'CPC €', 'Spend €', 'Spend target €'],
-    ...R.byC.map(x => [x.c.id, x.c.country, x.c.type, x.imp, r0(x.pImp), r2(x.pImp ? x.imp / x.pImp * 100 : 0), x.clk, r0(x.pClk), x.inv, r2(x.imp ? x.clk / x.imp * 100 : 0), r2(x.clk ? x.cost / x.clk : 0), r2(x.cost), r2(x.pCost)]),
-    ['Total', '', '', t.imp, r0(t.pImp), r2(t.pImp ? t.imp / t.pImp * 100 : 0), t.clk, r0(t.pClk), t.inv, r2(t.imp ? t.clk / t.imp * 100 : 0), r2(t.clk ? t.cost / t.clk : 0), r2(t.cost), r2(t.pCost)]
+    ['Campaign', 'Country', 'Type', 'Impressions', 'Impr. target', '% of impr. target', 'Clicks', 'Click target', '% of click target', 'Invalid clicks', 'CTR %', 'CPC €', 'Spend €', 'Spend target €', '% of spend target'],
+    ...R.byC.map(x => [x.c.id, x.c.country, x.c.type, x.imp, r0(x.pImp), r2(x.pImp ? x.imp / x.pImp * 100 : 0), x.clk, r0(x.pClk), r2(x.pClk ? x.clk / x.pClk * 100 : 0), x.inv, r2(x.imp ? x.clk / x.imp * 100 : 0), r2(x.clk ? x.cost / x.clk : 0), r2(x.cost), r2(x.pCost), r2(x.pCost ? x.cost / x.pCost * 100 : 0)]),
+    ['Total', '', '', t.imp, r0(t.pImp), r2(t.pImp ? t.imp / t.pImp * 100 : 0), t.clk, r0(t.pClk), r2(t.pClk ? t.clk / t.pClk * 100 : 0), t.inv, r2(t.imp ? t.clk / t.imp * 100 : 0), r2(t.clk ? t.cost / t.clk : 0), r2(t.cost), r2(t.pCost), r2(t.pCost ? t.cost / t.pCost * 100 : 0)]
   ];
   const days = [['Date', 'Campaign', 'Country', 'Type', 'Impressions', 'Clicks', 'Invalid clicks', 'Spend €'], ...R.rows.map(r => [fd(r[0]), r[1], C[r[1]].country, C[r[1]].type, r[2], r[3], r[5] || 0, r2(r[4])])];
   const blob = makeXlsx([
-    { name: 'Summary', rows: sum, bold: [0, 3, sum.length - 1], widths: [24, 14, 10, 12, 14, 10, 10, 13, 14, 9, 13, 11, 15] },
+    { name: 'Summary', rows: sum, bold: [0, 3, sum.length - 1], widths: [24, 14, 10, 12, 14, 16, 10, 13, 16, 14, 9, 13, 11, 15, 17] },
     { name: 'Daily', rows: days, bold: [0], widths: [12, 22, 14, 10, 11, 9, 14, 11] }
   ]);
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
