@@ -1,7 +1,7 @@
 // Данные отчёта из кабинета Primax (факт) и медиаплана Canon SMB 2026 (план).
 // daily: [дата, кампания, показы, клики, расход €, недействительные клики]
 window.REPORT_DATA = {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "flight": {"start": "2026-11-11", "end": "2026-12-31"},
  "campaigns": [
   {"id": "Canon_RO_Search", "country": "Румыния", "type": "Поиск", "buying": "CPC", "rate": 0.45, "budget": 1400, "impressions": 51852, "clicks": 3111},
@@ -361,7 +361,7 @@ window.REPORT_DATA = {
   ["2026-12-24", "Canon_BG_Display", 0, 0, 0, 0],
   ["2026-12-24", "Canon_BG_Search", 0, 0, 0, 0],
   ["2026-12-24", "Canon_Display_GR", 0, 0, 0, 0],
-  ["2026-12-24", "Canon_Display_IL", 19610, 576, 23.2, 87],
+  ["2026-12-24", "Canon_Display_IL", 19607, 577, 23.23, 86],
   ["2026-12-24", "Canon_KZ_Search", 1512, 80, 54.61, 2],
   ["2026-12-24", "Canon_RO_Display", 0, 0, 0, 0],
   ["2026-12-24", "Canon_RO_Search", 0, 0, 0, 0],
@@ -377,7 +377,7 @@ window.REPORT_DATA = {
   ["2026-12-26", "Canon_BG_Display", 0, 0, 0, 0],
   ["2026-12-26", "Canon_BG_Search", 0, 0, 0, 0],
   ["2026-12-26", "Canon_Display_GR", 0, 0, 0, 0],
-  ["2026-12-26", "Canon_Display_IL", 14973, 370, 14.98, 61],
+  ["2026-12-26", "Canon_Display_IL", 14972, 370, 14.98, 61],
   ["2026-12-26", "Canon_KZ_Search", 1354, 69, 48.8, 1],
   ["2026-12-26", "Canon_RO_Display", 0, 0, 0, 0],
   ["2026-12-26", "Canon_RO_Search", 0, 0, 0, 0],
@@ -385,7 +385,7 @@ window.REPORT_DATA = {
   ["2026-12-27", "Canon_BG_Display", 0, 0, 0, 0],
   ["2026-12-27", "Canon_BG_Search", 0, 0, 0, 0],
   ["2026-12-27", "Canon_Display_GR", 0, 0, 0, 0],
-  ["2026-12-27", "Canon_Display_IL", 21537, 349, 21.74, 39],
+  ["2026-12-27", "Canon_Display_IL", 21522, 348, 21.69, 40],
   ["2026-12-27", "Canon_KZ_Search", 1440, 64, 47.04, 4],
   ["2026-12-27", "Canon_RO_Display", 0, 0, 0, 0],
   ["2026-12-27", "Canon_RO_Search", 0, 0, 0, 0],
@@ -393,7 +393,7 @@ window.REPORT_DATA = {
   ["2026-12-28", "Canon_BG_Display", 0, 0, 0, 0],
   ["2026-12-28", "Canon_BG_Search", 0, 0, 0, 0],
   ["2026-12-28", "Canon_Display_GR", 0, 0, 0, 0],
-  ["2026-12-28", "Canon_Display_IL", 23203, 398, 27.9, 89],
+  ["2026-12-28", "Canon_Display_IL", 23176, 394, 27.64, 93],
   ["2026-12-28", "Canon_KZ_Search", 1546, 76, 56.76, 3],
   ["2026-12-28", "Canon_RO_Display", 0, 0, 0, 0],
   ["2026-12-28", "Canon_RO_Search", 0, 0, 0, 0],
@@ -401,10 +401,18 @@ window.REPORT_DATA = {
   ["2026-12-29", "Canon_BG_Display", 0, 0, 0, 0],
   ["2026-12-29", "Canon_BG_Search", 0, 0, 0, 0],
   ["2026-12-29", "Canon_Display_GR", 0, 0, 0, 0],
-  ["2026-12-29", "Canon_Display_IL", 16076, 325, 20.22, 61],
+  ["2026-12-29", "Canon_Display_IL", 16070, 313, 19.44, 64],
   ["2026-12-29", "Canon_KZ_Search", 1664, 72, 53.13, 1],
   ["2026-12-29", "Canon_RO_Display", 0, 0, 0, 0],
   ["2026-12-29", "Canon_RO_Search", 0, 0, 0, 0],
-  ["2026-12-29", "Canon_Search_GR", 0, 0, 0, 0]
+  ["2026-12-29", "Canon_Search_GR", 0, 0, 0, 0],
+  ["2026-12-30", "Canon_BG_Display", 0, 0, 0, 0],
+  ["2026-12-30", "Canon_BG_Search", 0, 0, 0, 0],
+  ["2026-12-30", "Canon_Display_GR", 0, 0, 0, 0],
+  ["2026-12-30", "Canon_Display_IL", 17668, 388, 20.76, 56],
+  ["2026-12-30", "Canon_KZ_Search", 1777, 73, 56.36, 1],
+  ["2026-12-30", "Canon_RO_Display", 0, 0, 0, 0],
+  ["2026-12-30", "Canon_RO_Search", 0, 0, 0, 0],
+  ["2026-12-30", "Canon_Search_GR", 0, 0, 0, 0]
  ]
 };
